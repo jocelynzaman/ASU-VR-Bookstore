@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.6079705, g: 0.6088051, b: 0.60821795, a: 1}
+  m_IndirectSpecularColor: {r: 0.60797095, g: 0.60880643, b: 0.60821897, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -133,6 +133,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: long shelf (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1158417038201610243, guid: bfe36426c125ce14282d7c7089457342,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
       objectReference: {fileID: 0}
     - target: {fileID: 8561806402651377947, guid: bfe36426c125ce14282d7c7089457342,
         type: 3}
@@ -280,7 +285,7 @@ GameObject:
   - component: {fileID: 164284208}
   m_Layer: 0
   m_Name: WallShelfEast
-  m_TagString: Untagged
+  m_TagString: Shelf
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -591,6 +596,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: double long shelf 2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5684537266287820245, guid: a87b13aa85b5888499b7b648aa05df64,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a87b13aa85b5888499b7b648aa05df64, type: 3}
 --- !u!1 &340279614
@@ -786,6 +796,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: WallShelfRight
+      objectReference: {fileID: 0}
+    - target: {fileID: 6738126930516779414, guid: c647f5664c7d13048951172f48473656,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c647f5664c7d13048951172f48473656, type: 3}
@@ -1081,6 +1096,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: double long shelf 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5684537266287820245, guid: a87b13aa85b5888499b7b648aa05df64,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a87b13aa85b5888499b7b648aa05df64, type: 3}
 --- !u!1 &541096545
@@ -1145,7 +1165,7 @@ GameObject:
   - component: {fileID: 599916904}
   - component: {fileID: 599916903}
   - component: {fileID: 599916902}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1831,6 +1851,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: long shelf (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1158417038201610243, guid: bfe36426c125ce14282d7c7089457342,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
+      objectReference: {fileID: 0}
     - target: {fileID: 8561806402651377947, guid: bfe36426c125ce14282d7c7089457342,
         type: 3}
       propertyPath: m_RootOrder
@@ -2005,7 +2030,7 @@ GameObject:
   - component: {fileID: 1270776639}
   m_Layer: 0
   m_Name: TextbookShelfRow
-  m_TagString: Untagged
+  m_TagString: Shelf
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2115,7 +2140,7 @@ GameObject:
   - component: {fileID: 1421543803}
   m_Layer: 0
   m_Name: WallShelfNorth
-  m_TagString: Untagged
+  m_TagString: Shelf
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2301,6 +2326,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: double long shelf 2 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684537266287820245, guid: a87b13aa85b5888499b7b648aa05df64,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a87b13aa85b5888499b7b648aa05df64, type: 3}
@@ -2752,6 +2782,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: double long shelf 2 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5684537266287820245, guid: a87b13aa85b5888499b7b648aa05df64,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a87b13aa85b5888499b7b648aa05df64, type: 3}
 --- !u!1 &1725982592
@@ -3012,6 +3047,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallShelfLeft
       objectReference: {fileID: 0}
+    - target: {fileID: 6738126930516779414, guid: c647f5664c7d13048951172f48473656,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c647f5664c7d13048951172f48473656, type: 3}
 --- !u!4 &1839501979 stripped
@@ -3176,6 +3216,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: double long shelf 2 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684537266287820245, guid: a87b13aa85b5888499b7b648aa05df64,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a87b13aa85b5888499b7b648aa05df64, type: 3}
@@ -7177,6 +7222,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: long shelf (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1158417038201610243, guid: bfe36426c125ce14282d7c7089457342,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
       objectReference: {fileID: 0}
     - target: {fileID: 8561806402651377947, guid: bfe36426c125ce14282d7c7089457342,
         type: 3}
@@ -13739,6 +13789,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: long shelf (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1158417038201610243, guid: bfe36426c125ce14282d7c7089457342,
+        type: 3}
+      propertyPath: m_TagString
+      value: Shelf
+      objectReference: {fileID: 0}
     - target: {fileID: 8561806402651377947, guid: bfe36426c125ce14282d7c7089457342,
         type: 3}
       propertyPath: m_RootOrder
@@ -14043,7 +14098,7 @@ GameObject:
   - component: {fileID: 6244967762570024865}
   m_Layer: 0
   m_Name: WallShelfWest
-  m_TagString: Untagged
+  m_TagString: Shelf
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
