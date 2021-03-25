@@ -13,7 +13,7 @@ public class ObjectController : MonoBehaviour
 
     private void Start()
     {
-        item = null;
+
     }
 
     //Creates ItemObject
