@@ -7,6 +7,14 @@ using UnityEditor;
 
 public class changint_room_UI : MonoBehaviour
 {
+    public Material newMaterial;
+    public CanvasGroup canvasGroup;
+    public CanvasGroup shirtGroup;
+    public CanvasGroup pantsGroup;
+    public CanvasGroup longsleeveGroup;
+    public CanvasGroup shortsGroup;
+
+
     [SerializeField]
     private GameObject clothing_row;
     [SerializeField]
@@ -17,21 +25,32 @@ public class changint_room_UI : MonoBehaviour
     private GameObject store_row;
     private int i;
 
+    private Image img;
+    private Text displayName;
+    private Button button;
+
+   
+
+
+
+
 
     // Start is called before the first frame update
     void Start()
     {
-        i = 0;
-        //my_clothing_list = new List<changing_test>();
+        HideCanvasGroup(shirtGroup);
+        HideCanvasGroup(pantsGroup);
+        HideCanvasGroup(longsleeveGroup);
+        HideCanvasGroup(shortsGroup);
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_shirt_001").GetComponent<MeshRenderer>();
+        clothes.enabled = true;
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_pants_001").GetComponent<MeshRenderer>();
+        clothes.enabled = true;
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_longsleeve").GetComponent<MeshRenderer>();
+        clothes.enabled = false;
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_shorts").GetComponent<MeshRenderer>();
+        clothes.enabled = false;
 
-        clothing_list = new List<GameObject>();
-        //clothing_list.Add(GameObject.Find("/henry_outfit/long-sleeve").GetComponent<MeshRenderer>());
-        //clothing_list.Add(GameObject.Find("/henry_outfit/tshirt"));
-      //  clothes = GameObject.Find("/henry_outfit/long-sleeve").GetComponent<MeshRenderer>();
-      //  clothes.enabled = true;
-        
-      //  clothes = GameObject.Find("/henry_outfit/tshirt").GetComponent<MeshRenderer>();
-      //  clothes.enabled = false;
     }
 
     // Update is called once per frame
@@ -40,29 +59,87 @@ public class changint_room_UI : MonoBehaviour
 
     }
     
-    public void add_FAQ_to_list(int i)
-    {
-        //for(int i = 0; i < my_clothing_list.Count; i++)
-        //{
-      //  if (my_clothing_list[i].clothing == null)
-      //  {
-      //      print("question or answer null");
-      //  }
-      //  else
-      //  {
-      //      //store_row = Instantiate(clothing_row, transform);
-            //store_row.transform.Find("Question").GetComponent<Text>().text = my_clothing_list[i].question;
-      //      clothing_list.Add(store_row);
-      //  }
-        //}
-    }
 
 
     public void try_shirt()
     {
-        clothes = GameObject.Find("/henry_outfit/long-sleeve").GetComponent<MeshRenderer>();
+        clothes = GameObject.Find("/shirt_and_pants_testing/long-sleeve").GetComponent<MeshRenderer>();
         clothes.enabled = false;
-        clothes = GameObject.Find("/henry_outfit/tshirt").GetComponent<MeshRenderer>();
+        clothes = GameObject.Find("/shirt_and_pants_testing/tshirt").GetComponent<MeshRenderer>();
         clothes.enabled = true;
+       
     }
+
+    public void setTSHIRTMaterial(Material newMaterial)
+    {
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_shirt_001").GetComponent<MeshRenderer>();
+        clothes.GetComponent<MeshRenderer>().material = newMaterial;
+    }
+    public void setPantsMaterial(Material newMaterial)
+    {
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_pants_001").GetComponent<MeshRenderer>();
+        clothes.GetComponent<MeshRenderer>().material = newMaterial;
+    }
+    public void setLongSleeveMaterial(Material newMaterial)
+    {
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_longsleeve").GetComponent<MeshRenderer>();
+        clothes.GetComponent<MeshRenderer>().material = newMaterial;
+    }
+    public void setShortssMaterial(Material newMaterial)
+    {
+        clothes = GameObject.Find("/shirt_and_pants_testing/henry_shorts").GetComponent<MeshRenderer>();
+        clothes.GetComponent<MeshRenderer>().material = newMaterial;
+    }
+
+    public void HideCanvasGroup(CanvasGroup group)
+    {
+        group.alpha = 0f; //this makes everything transparent
+        group.blocksRaycasts = false; //this prevents the UI element to receive input events
+    }
+
+    public void ShowCanvasGroup(CanvasGroup group)
+    {
+        group.alpha = 1f;
+        group.blocksRaycasts = true;
+    }
+
+    public void setTop(bool isT)
+    {
+        if(isT == true)
+        {
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_longsleeve").GetComponent<MeshRenderer>();
+            clothes.enabled = false;
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_shirt_001").GetComponent<MeshRenderer>();
+            clothes.enabled = true;
+        }
+        else
+        {
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_longsleeve").GetComponent<MeshRenderer>();
+            clothes.enabled = true;
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_shirt_001").GetComponent<MeshRenderer>();
+            clothes.enabled = false;
+        }
+        
+    }
+    public void setBottom(bool isPants)
+    {
+        if (isPants == true)
+        {
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_shorts").GetComponent<MeshRenderer>();
+            clothes.enabled = false;
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_pants_001").GetComponent<MeshRenderer>();
+            clothes.enabled = true;
+        }
+        else
+        {
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_shorts").GetComponent<MeshRenderer>();
+            clothes.enabled = true;
+            clothes = GameObject.Find("/shirt_and_pants_testing/henry_pants_001").GetComponent<MeshRenderer>();
+            clothes.enabled = false;
+        }
+
+    }
+
+
 }
+

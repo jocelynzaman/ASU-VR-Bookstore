@@ -10,7 +10,9 @@ public enum ClothesType
 {
     topTShirt,
     topLongSleeve,
-    botPants
+    botPants,
+    botShorts
+
 }
 
 public class ClothesManager : MonoBehaviour
