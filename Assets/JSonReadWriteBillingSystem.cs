@@ -9,20 +9,20 @@ using System.Text.RegularExpressions;
 
 public class JSonReadWriteBillingSystem : MonoBehaviour
 {
-    [SerializeField] InputField idInputField;
-    [SerializeField] InputField firstNameInputField;
-    [SerializeField] InputField lastNameInputField;
-    [SerializeField] InputField streetInputField;
-    [SerializeField] InputField cityInputField;
-    [SerializeField] InputField stateInputField;
-    [SerializeField] InputField zipCodeInputField;
-    [SerializeField] InputField cardNumberInputField;
-    [SerializeField] InputField monthExpireInputField;
-    [SerializeField] InputField yearExpireInputField;
-    [SerializeField] InputField securityNumberInputField;
+    [SerializeField] Text firstNameInputField;
+    [SerializeField] Text lastNameInputField;
+    [SerializeField] Text streetInputField;
+    [SerializeField] Text aptInputField;
+    [SerializeField] Text cityInputField;
+    [SerializeField] Text stateInputField;
+    [SerializeField] Text zipCodeInputField;
+
+    [SerializeField] Text cardNumberInputField;
+    [SerializeField] Text monthExpireInputField;
+    [SerializeField] Text yearExpireInputField;
+    [SerializeField] Text cardNameInputField;
     [SerializeField] string filename = "UsersInformation.json";
-    public Text errorMessage;
-    public Text savedSuccessfully;
+    public Text applyMessage;
 
 
     private List<UserData> saveListUser = new List<UserData>();
@@ -30,73 +30,123 @@ public class JSonReadWriteBillingSystem : MonoBehaviour
 
     private void Start()
     {
-        errorMessage.enabled = false;
-        savedSuccessfully.enabled = false;
+        applyMessage.enabled = false;
     }
 
     public void AddInformationtoDatabase()
     {
-        if (!checkValidInformation())
+        if (!checkValidAddress() || !checkValidCard())
         {
-            errorMessage.enabled = true;
+            applyMessage.text = "Invalid Info";
+            applyMessage.enabled = true;
             return;
         }
-        errorMessage.enabled = false;
-        UserData newUser = new UserData();
-        newUser.studentID = idInputField.text;
-        newUser.firstName = firstNameInputField.text;
-        newUser.lastName = lastNameInputField.text;
-        newUser.streetName = streetInputField.text;
-        newUser.cityName = cityInputField.text;
-        newUser.stateName = stateInputField.text;
-        newUser.zipCode = int.Parse(zipCodeInputField.text);
-        newUser.cardNumber = cardNumberInputField.text;
-        newUser.monthExpire = int.Parse(monthExpireInputField.text);
-        newUser.yearExpire = int.Parse(yearExpireInputField.text);
-        newUser.securityNumber = int.Parse(securityNumberInputField.text);
+        else
+        {
+            UserData newUser = new UserData();
+            newUser.firstName = firstNameInputField.text;
+            newUser.lastName = lastNameInputField.text;
+            newUser.streetName = streetInputField.text;
+            newUser.aptName = aptInputField.text;
+            newUser.cityName = cityInputField.text;
+            newUser.stateName = stateInputField.text;
+            newUser.zipCode = int.Parse(zipCodeInputField.text);
 
-        saveListUser.Add(newUser);
-        idInputField.text = "";
-        firstNameInputField.text = "";
-        lastNameInputField.text = "";
-        streetInputField.text = "";
-        cityInputField.text = "";
-        stateInputField.text = "";
-        zipCodeInputField.text = "";
-        cardNumberInputField.text = "";
-        monthExpireInputField.text = "";
-        yearExpireInputField.text = "";
-        securityNumberInputField.text = "";
+            newUser.cardNumber = cardNumberInputField.text;
+            newUser.monthExpire = int.Parse(monthExpireInputField.text);
+            newUser.yearExpire = int.Parse(yearExpireInputField.text);
+            newUser.cardName = cardNameInputField.text;
 
-        FileHandler.SaveItemtoJSON<UserData>(newUser, filename);
-        savedSuccessfully.enabled = true;
+            saveListUser.Add(newUser);
+            firstNameInputField.text = "";
+            lastNameInputField.text = "";
+            streetInputField.text = "";
+            aptInputField.text = "";
+            cityInputField.text = "";
+            stateInputField.text = "";
+            zipCodeInputField.text = "";
+            cardNumberInputField.text = "";
+            monthExpireInputField.text = "";
+            yearExpireInputField.text = "";
+            cardNameInputField.text = "";
 
+            FileHandler.SaveItemtoJSON<UserData>(newUser, filename);
+            applyMessage.text = "Success";
+            applyMessage.enabled = true;
+        }
+    }
+
+    public void AddAddresstoDatabase()
+    {
+        if (!checkValidAddress())
+        {
+            applyMessage.text = "Invalid Address";
+            applyMessage.enabled = true;
+            return;
+        }
+        else
+        {
+            UserData newUser = new UserData();
+            newUser.firstName = firstNameInputField.text;
+            newUser.lastName = lastNameInputField.text;
+            newUser.streetName = streetInputField.text;
+            newUser.aptName = aptInputField.text;
+            newUser.cityName = cityInputField.text;
+            newUser.stateName = stateInputField.text;
+            newUser.zipCode = int.Parse(zipCodeInputField.text);
+
+            saveListUser.Add(newUser);
+            firstNameInputField.text = "";
+            lastNameInputField.text = "";
+            streetInputField.text = "";
+            aptInputField.text = "";
+            cityInputField.text = "";
+            stateInputField.text = "";
+            zipCodeInputField.text = "";
+
+            FileHandler.SaveItemtoJSON<UserData>(newUser, filename);
+            applyMessage.text = "Success";
+            applyMessage.enabled = true;
+        }
     }
 
     public void loadFromJSon()
     {
         UserData returnUser = FileHandler.ReadFromJSON<UserData>(filename);
-        idInputField.text = returnUser.studentID;
         firstNameInputField.text = returnUser.firstName;
         lastNameInputField.text = returnUser.lastName;
         streetInputField.text = returnUser.streetName;
+        aptInputField.text = returnUser.aptName;
         cityInputField.text = returnUser.cityName;
         stateInputField.text = returnUser.stateName;
         zipCodeInputField.text = returnUser.zipCode.ToString();
+
         cardNumberInputField.text = returnUser.cardNumber;
         monthExpireInputField.text = returnUser.monthExpire.ToString();
         yearExpireInputField.text = returnUser.yearExpire.ToString();
-        securityNumberInputField.text = returnUser.securityNumber.ToString();
-        Debug.Log(idInputField.text);
-
-
+        cardNameInputField.text = returnUser.cardName.ToString();
+        Debug.Log(firstNameInputField.text);
     }
 
-    private bool checkValidInformation()
+    public void loadAddressFromJSon()
     {
-        string inputID = idInputField.text;
+        UserData returnUser = FileHandler.ReadFromJSON<UserData>(filename);
+        firstNameInputField.text = returnUser.firstName;
+        lastNameInputField.text = returnUser.lastName;
+        streetInputField.text = returnUser.streetName;
+        aptInputField.text = returnUser.aptName;
+        cityInputField.text = returnUser.cityName;
+        stateInputField.text = returnUser.stateName;
+        zipCodeInputField.text = returnUser.zipCode.ToString();
+    }
+
+        private bool checkValidAddress()
+    {
         string zipcode = zipCodeInputField.text;
-        if (!checkIDNumber(inputID) || !checkZipCode(zipcode) || !checkEmptyField())
+        if (!checkCity() || !checkZipCode(zipcode) 
+            || !checkEmptyField(firstNameInputField) || !checkEmptyField(lastNameInputField)
+            || !checkEmptyField(streetInputField) || !checkEmptyField(cityInputField) 
+            || !checkEmptyField(stateInputField) || !checkEmptyField(zipCodeInputField))
         {
             return false;
         }
@@ -104,15 +154,14 @@ public class JSonReadWriteBillingSystem : MonoBehaviour
         return true;
     }
 
-    private bool checkIDNumber(string idNumber)
+    private bool checkCity()
     {
-        if (idNumber.Length != 10)
+        if (Regex.IsMatch(cityInputField.text, @"^[a-zA-Z]+$"))
         {
-            Debug.Log("Nonvalid ID Number");
-            return false;
+            return true;
         }
-
-        return true;
+        applyMessage.text = "Invalid City";
+        return false;
     }
 
     private bool checkZipCode(string zipCode)
@@ -121,17 +170,31 @@ public class JSonReadWriteBillingSystem : MonoBehaviour
 
         if (!Regex.Match(zipCode, _usZipRegEx).Success)
         {
+            applyMessage.text = "Invalid Zipcode";
             return false;
         }
         return true;
     }
 
-    private bool checkEmptyField()
+    private bool checkValidCard()
     {
-        if ((String.Compare("", idInputField.text) == 0) || (String.Compare("", firstNameInputField.text) == 0) || (String.Compare("", lastNameInputField.text) == 0)
-            || (String.Compare("", streetInputField.text) == 0) || (String.Compare("", cityInputField.text) == 0) || (String.Compare("", stateInputField.text) == 0)
-            || (String.Compare("", zipCodeInputField.text) == 0) || (String.Compare("", cardNumberInputField.text) == 0) || (String.Compare("", cardNumberInputField.text) == 0)
-            || (String.Compare("", monthExpireInputField.text) == 0) || (String.Compare("", yearExpireInputField.text) == 0) || (String.Compare("", securityNumberInputField.text) == 0))
+        DateTime today = DateTime.Today;
+        var idRegex = "^[0-9]+$";
+        if (cardNumberInputField.text.Length < 13 || cardNumberInputField.text.Length > 19 || !Regex.Match(cardNumberInputField.text, idRegex).Success
+            || (int.Parse(monthExpireInputField.text) < today.Month && int.Parse(yearExpireInputField.text) == today.Year)
+            || !checkEmptyField(cardNameInputField) || !checkEmptyField(cardNumberInputField) || !checkEmptyField(monthExpireInputField) || !checkEmptyField(yearExpireInputField))
+        {
+            Debug.Log("Nonvalid ID Number");
+            applyMessage.text = "Invalid ID Number";
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool checkEmptyField(Text field)
+    {
+        if (String.Compare("", field.text) == 0)
         {
             return false;
         }

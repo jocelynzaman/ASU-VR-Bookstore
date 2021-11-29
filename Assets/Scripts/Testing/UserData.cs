@@ -5,12 +5,11 @@ using System;
 [Serializable]
 public class UserData
 {
-    public string studentID;
-
     public string firstName;
     public string lastName;
 
     public string streetName;
+    public string aptName;
     public string cityName;
     public string stateName;
     public int zipCode;
@@ -18,7 +17,7 @@ public class UserData
     public string cardNumber;
     public int monthExpire;
     public int yearExpire;
-    public int securityNumber;
+    public string cardName;
 
 
 }
