@@ -7,6 +7,10 @@ TagManager:
   - TestObj
   - Cart
   - button
+  - Book
+  - Clothing
+  - Office
+  - Souvenir
   layers:
   - Default
   - TransparentFX

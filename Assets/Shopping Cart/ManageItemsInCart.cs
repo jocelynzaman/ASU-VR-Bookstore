@@ -29,15 +29,16 @@ public class ManageItemsInCart : MonoBehaviour
 
         foreach (Collider items in newItems)
         {
-            if (items.tag == "TestObj")
-            {
+            if (items.gameObject.CompareTag("Book") || items.gameObject.CompareTag("Clothing") || items.gameObject.CompareTag("Office") || items.gameObject.CompareTag("Souvenir"))
+            {  
                 checkoutScript.addItem(items.gameObject);
+                print("add item");
             }
         }
 
         foreach (Collider items in removedItems)
         {
-            if (items.tag == "TestObj")
+            if (items.gameObject.CompareTag("Book") || items.gameObject.CompareTag("Clothing") || items.gameObject.CompareTag("Office") || items.gameObject.CompareTag("Souvenir"))
             {
                 checkoutScript.removeItem(items.gameObject);
             }

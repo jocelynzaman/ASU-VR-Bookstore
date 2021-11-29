@@ -20,7 +20,8 @@ public class ItemObject : MonoBehaviour
     private string Dimension;
     private string Info; //item description
     private float Price;
-    private int Amount; //quantity in cart
+    private int Amount; //amount in store
+    private int Quantity; //quantity in cart
     private string Date;
 
     //ItemObject constructor
@@ -70,6 +71,10 @@ public class ItemObject : MonoBehaviour
     {
         Amount = itemAmount;
     }
+    public void SetQuantity(int itemQuantity)
+    {
+        Quantity = itemQuantity;
+    }
     public void SetDate(string itemDate)
     {
         Date = itemDate;
@@ -112,6 +117,10 @@ public class ItemObject : MonoBehaviour
     {
         return Amount;
     }
+    public int GetQuantity()
+    {
+        return Quantity;
+    }
     public string GetDate()
     {
         return Date;
@@ -125,5 +134,15 @@ public class ItemObject : MonoBehaviour
     public void DecrementAmount(int decrement)
     {
         Amount -= decrement;
+    }
+
+    //Increment/Decrement Quantity based on parameter value
+    public void IncrementQuantity(int increment)
+    {
+        Quantity += increment;
+    }
+    public void DecrementQuantity(int decrement)
+    {
+        Quantity -= decrement;
     }
 }

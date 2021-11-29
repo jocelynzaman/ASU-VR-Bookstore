@@ -114,6 +114,7 @@ public class ItemManager : MonoBehaviour
                         go.GetComponent<ItemObject>().SetInfo(item.Info);
                         go.GetComponent<ItemObject>().SetPrice(item.Price);
                         go.GetComponent<ItemObject>().SetAmount(item.Amount);
+                        go.GetComponent<ItemObject>().SetQuantity(1);
                         go.GetComponent<ItemObject>().SetDate(item.Date);
                         go.name = go.GetComponent<ItemObject>().GetName();
                         //go.tag = "Item";
@@ -125,6 +126,7 @@ public class ItemManager : MonoBehaviour
                         {
                             case "Book":
                                 temp = GameObject.Find("BookSpawningPoint").transform.position;
+                                go.tag = "Book";
                                 go.transform.position = temp;
 
                                 break;
@@ -133,14 +135,17 @@ public class ItemManager : MonoBehaviour
                                     temp = GameObject.Find("BeanieSpawningPoint").transform.position;
                                 else
                                     temp = GameObject.Find("HoodieSpawningPoint").transform.position;
+                                go.tag = "Clothing";
                                 go.transform.position = temp;
                                 break;
                             case "Office":
                                 temp = GameObject.Find("OfficeSpawningPoint").transform.position;
+                                go.tag = "Office";
                                 go.transform.position = temp;
                                 break;
                             case "Souvenir":
                                 temp = GameObject.Find("CupSpawningPoint").transform.position;
+                                go.tag = "Souvenir";
                                 go.transform.position = temp;
                                 break;
                             default:
@@ -193,6 +198,7 @@ public class ItemManager : MonoBehaviour
                     go.GetComponent<ItemObject>().SetInfo(item.Info);
                     go.GetComponent<ItemObject>().SetPrice(item.Price);
                     go.GetComponent<ItemObject>().SetAmount(item.Amount);
+                    go.GetComponent<ItemObject>().SetQuantity(1);
                     go.name = go.GetComponent<ItemObject>().GetName();
                     //go.tag = "Item";
                     // set gravity = false;
@@ -213,6 +219,7 @@ public class ItemManager : MonoBehaviour
                                 //Debug.Log(temp);
                                 isOccupied = CheckSurrounding(temp);
                             }
+                            go.tag = "Book";
                             go.transform.position = temp;
 
                             break;
@@ -230,6 +237,7 @@ public class ItemManager : MonoBehaviour
                                 //Debug.Log(temp);
                                 isOccupied = CheckSurrounding(temp);
                             }
+                            go.tag = "Clothing";
                             go.transform.position = temp;
                             break;
                         case "Office":
@@ -243,6 +251,7 @@ public class ItemManager : MonoBehaviour
                                 //Debug.Log(temp);
                                 isOccupied = CheckSurrounding(temp);
                             }
+                            go.tag = "Office";
                             go.transform.position = temp;
                             break;
                         case "Souvenir":
@@ -251,6 +260,7 @@ public class ItemManager : MonoBehaviour
                             {
                                 temp.z = temp.z + 2;
                             }
+                            go.tag = "Souvenir";
                             go.transform.position = temp;
                             break;
                         default:

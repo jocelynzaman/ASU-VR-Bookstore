@@ -28,8 +28,9 @@ public class item_list : MonoBehaviour
 
     //this is the list of item_rows displayed in checkout menu in respect items in shopping_cart_list
     //private List<GameObject> item_rows;
-    
-    
+
+    //Clothing list for changing room
+    public static List<GameObject> clothingList;
 
     // Start is called before the first frame update
     void Start()
@@ -38,9 +39,22 @@ public class item_list : MonoBehaviour
         shopping_cart_list = new List<GameObject>();
         row_list = new List<GameObject>();
 
-
+        //clothingList = new List<GameObject>();
     }
 
+    //to find all clothing items in list
+    private static bool findClothing(GameObject clothingItem)
+    {
+
+        if (clothingItem.CompareTag("Clothing"))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 
     public void addItem(GameObject item)
     {
@@ -54,23 +68,38 @@ public class item_list : MonoBehaviour
             //look for item in list
             if (shopping_cart_list[i] != null)
             {
-                //is shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject() == null?
-                if(shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject() == null)
+                //is shopping_cart_list[i].GetComponent<ItemObject>().GetItemObject() == null?
+                if(shopping_cart_list[i].GetComponent<ItemObject>() == null)
                 {
                     Debug.Log("it is equal to null");
                 }
+
+                
+
                 //**this is the part where we need to check for unique item ID instead of name
-                if (shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().GetName() == item.GetComponent<ObjectController>().GetItemObject().GetName())
+                if (shopping_cart_list[i].GetComponent<ItemObject>().GetName() == item.GetComponent<ItemObject>().GetName())
                 {
-                    //if item found in list already, increment amount
-                    shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().IncrementAmount(1);
-                    
+                    //increment quantity in cart
+                    shopping_cart_list[i].GetComponent<ItemObject>().IncrementQuantity(1);
+
+                    //if (shopping_cart_list[i].CompareTag("Clothing"))
+                    {
+                        clothingList = shopping_cart_list.FindAll(findClothing);
+                        //clothingList.Add(shopping_cart_list[i]);
+                        //print clothing list
+                        print("clothing list:");
+                        foreach (var cloth in clothingList)
+                        {
+                            Debug.Log(cloth.GetComponent<ItemObject>().GetName());
+                        }
+                    }
+
                     //totalCost = totalCost + shopping_cart_list[i].GetPrice();
-                    updateTotalCost(item.GetComponent<ObjectController>().GetItemObject().GetPrice());
+                    updateTotalCost(item.GetComponent<ItemObject>().GetPrice());
                     Debug.Log("totalcost" + totalCost);
                     //items_script.total_cost.text = totalCost.ToString();
                     //update amount 
-                    row_list[i].GetComponent<items_script>().itemAmount.text = shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().GetAmount().ToString();
+                    row_list[i].GetComponent<items_script>().itemAmount.text = shopping_cart_list[i].GetComponent<ItemObject>().GetQuantity().ToString();
 
                     itemFound = true;
                     Debug.Log("dup item: " + item.name);
@@ -89,29 +118,40 @@ public class item_list : MonoBehaviour
             //ItemObject temp = new ItemObject(item.name,"aaa1", "first item",  500.00f, 1);
             //get item object
 
+            item.GetComponent<ItemObject>().SetQuantity(1);
+
             shopping_cart_list.Add(item);
             numberOfItems += 1;
 
-
-
+            if (item.CompareTag("Clothing"))
+            {
+                //clothingList.Add(item);
+                clothingList = shopping_cart_list.FindAll(findClothing);
+                //print clothing list
+                print("clothing list:");
+                foreach (var cloth in clothingList)
+                {
+                    Debug.Log(cloth.GetComponent<ItemObject>().GetName());
+                }
+            }
             
                 
                 
             //Debug.Log("cart items: " + shopping_cart_list.Count);
             Debug.Log("ok2");
             store_row = Instantiate(item_row, transform);
-            store_row.GetComponent<items_script>().SetID(item.GetComponent<ObjectController>().GetItemObject().GetID());
+            store_row.GetComponent<items_script>().SetID(item.GetComponent<ItemObject>().GetID());
                 
 
             //set name
-            store_row.GetComponent<items_script>().itemName.text = item.GetComponent<ObjectController>().GetItemObject().GetName().ToString();
+            store_row.GetComponent<items_script>().itemName.text = item.GetComponent<ItemObject>().GetName().ToString();
             //set price
-            store_row.GetComponent<items_script>().itemPrice.text = item.GetComponent<ObjectController>().GetItemObject().GetPrice().ToString();
+            store_row.GetComponent<items_script>().itemPrice.text = item.GetComponent<ItemObject>().GetPrice().ToString();
             //set amount 
-            store_row.GetComponent<items_script>().itemAmount.text = item.GetComponent<ObjectController>().GetItemObject().GetAmount().ToString();
+            store_row.GetComponent<items_script>().itemAmount.text = item.GetComponent<ItemObject>().GetQuantity().ToString();
             Debug.Log("new item: " + store_row.GetComponent<items_script>().itemName.text + " hello");
             //set item desc
-            store_row.GetComponent<items_script>().item_desc.text = item.GetComponent<ObjectController>().GetItemObject().GetInfo().ToString();
+            store_row.GetComponent<items_script>().item_desc.text = item.GetComponent<ItemObject>().GetInfo().ToString();
             //store a copy of row in temp list
             row_list.Add(store_row);
 
@@ -119,7 +159,7 @@ public class item_list : MonoBehaviour
 
             //update total cost****
 
-            updateTotalCost(item.GetComponent<ObjectController>().GetItemObject().GetPrice());
+            updateTotalCost(item.GetComponent<ItemObject>().GetPrice());
             //items_script.total_cost.text = totalCost.ToString();
             //Debug.Log("after updating subtotal: " + items_script.total_cost.text);
             Debug.Log("totalcost" + totalCost);
@@ -132,34 +172,61 @@ public class item_list : MonoBehaviour
     //passed in item_row gameobject
     public void removeItem(GameObject passed_item_row)
     {
-        Debug.Log("hello im in removeItem: " + passed_item_row.GetComponent<ObjectController>().GetItemObject().GetName());
+        Debug.Log("hello im in removeItem: " + passed_item_row.GetComponent<ItemObject>().GetName());
         float tempCost = 0;
         int tempAmount = 0;
         GameObject tempItem = null;
 
         
-
+        //CHANGE TO USE .Find to find item in list
         //iterate through list to find item
         for (int i = 0; i <shopping_cart_list.Count; i++)
         {
 
             //get id and find in list and find in list****
-            if (shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().GetName() == passed_item_row.GetComponent<ObjectController>().GetItemObject().GetName())
+            if (shopping_cart_list[i].GetComponent<ItemObject>().GetName() == passed_item_row.GetComponent<ItemObject>().GetName())
             {
                 //store temp cost and amount 
-                tempCost = shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().GetPrice();
-                tempAmount = shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().GetAmount();
-                tempItem = shopping_cart_list[i];
+                tempCost = shopping_cart_list[i].GetComponent<ItemObject>().GetPrice();
+                tempAmount = shopping_cart_list[i].GetComponent<ItemObject>().GetQuantity();
                 numberOfItems -= 1;
                 if (tempAmount > 1)
                 {
-                    shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().DecrementAmount(1);
-                    row_list[i].GetComponent<items_script>().itemAmount.text = shopping_cart_list[i].GetComponent<ObjectController>().GetItemObject().GetAmount().ToString();
+                    shopping_cart_list[i].GetComponent<ItemObject>().DecrementQuantity(1);
+
+                    //if (shopping_cart_list[i].CompareTag("Clothing"))
+                    {
+                        clothingList = shopping_cart_list.FindAll(findClothing);
+                        //clothingList[i].GetComponent<ItemObject>().DecrementQuantity(1);
+                        //shopping_cart_list[i].GetComponent<ItemObject>().DecrementQuantity(1);
+                        //print clothing list
+                        print("clothing list:");
+                        foreach (var cloth in clothingList)
+                        {
+                            Debug.Log(cloth.GetComponent<ItemObject>().GetName());
+                        }
+                    }
+
+                    row_list[i].GetComponent<items_script>().itemAmount.text = shopping_cart_list[i].GetComponent<ItemObject>().GetQuantity().ToString();
                 }
                 else
                 {
                     //delete found item from list/shopping cart
                     shopping_cart_list.RemoveAt(i);
+
+                    //if (shopping_cart_list[i].CompareTag("Clothing"))
+                    {
+                        //clothingList.RemoveAt(i);
+                        clothingList = shopping_cart_list.FindAll(findClothing);
+                        //shopping_cart_list[i].GetComponent<ItemObject>().DecrementQuantity(1);
+                        //print clothing list
+                        print("clothing list:");
+                        foreach (var cloth in clothingList)
+                        {
+                            Debug.Log(cloth.GetComponent<ItemObject>().GetName());
+                        }
+                    }
+
                     //delete item row since item is deleted
                     Destroy(row_list[i]);
                     row_list.RemoveAt(i);
@@ -188,6 +255,4 @@ public class item_list : MonoBehaviour
         
 
     }
-
-
 }
