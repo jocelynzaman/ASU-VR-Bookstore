@@ -92,7 +92,7 @@ public class ItemManager : MonoBehaviour
     {
         if (notInstantiated)
         {
-            /*GameObject*/ copyprefab = Instantiate(itemprefab, transform);
+            /*GameObject*/ //copyprefab = Instantiate(itemprefab, transform);
             /*Inventory*/ inventory = JsonUtility.FromJson<Inventory>(db.text);
             // Spawning out of stock items
             foreach (Itemtype itemtype in inventory.inventory)
@@ -102,8 +102,10 @@ public class ItemManager : MonoBehaviour
                     if (item.ToSpawn == 0)
                     {
                         //Debug.Log(item.ID + " " + item.Name + " " + item.Price + " " + item.Type + " " + item.Size);
-                        var go = Instantiate(copyprefab, Vector3.zero, Quaternion.identity);
+                        //var go = Instantiate(copyprefab, Vector3.zero, Quaternion.identity);
+                        var go = Instantiate(Resources.Load(item.Name), Vector3.zero, Quaternion.identity) as GameObject;
                         go.GetComponent<InspectController>().SetInspectUI(inspect);
+                        //go.GetComponent<InstantiatingPrefab>().myPrefab = ;
                         go.AddComponent<ItemObject>();
                         go.GetComponent<ItemObject>().SetID(item.ID);
                         go.GetComponent<ItemObject>().SetName(item.Name);
@@ -181,7 +183,8 @@ public class ItemManager : MonoBehaviour
                 if (item.ToSpawn > 0)
                 {
                     //Debug.Log(item.ID + " " + item.Name + " " + item.Price + " " + item.Type + " " + item.Size);
-                    var go = Instantiate(copyprefab, Vector3.zero, Quaternion.identity);
+                    //var go = Instantiate(copyprefab, Vector3.zero, Quaternion.identity);
+                    var go = Instantiate(Resources.Load(item.Name), Vector3.zero, Quaternion.identity) as GameObject;
                     go.GetComponent<InspectController>().SetInspectUI(inspect);
                     go.AddComponent<ItemObject>();
                     go.GetComponent<ItemObject>().SetID(item.ID);
